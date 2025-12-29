@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercice 2 - Validation Email</title>
+</head>
+<body>
+    <h3>Vérification d'Email</h3>
+    <input type="text" id="emailInput" placeholder="Entrez votre email">
+    <button onclick="verifierEmail()">Vérifier</button>
+
+    <script>
+        function verifierEmail() {
+            var email = document.getElementById("emailInput").value;
+
+            var atPosition = email.indexOf("@");
+            var dotPosition = email.lastIndexOf(".");
+
+            if (atPosition > 0 && dotPosition > atPosition + 1 && dotPosition < email.length - 1) {
+                alert("Email Valide !");
+            } else {
+                alert("Email Invalide. Vérifiez le format (ex: nom@domaine.com)");
+            }
+        }
+    </script>
+</body>
+</html>

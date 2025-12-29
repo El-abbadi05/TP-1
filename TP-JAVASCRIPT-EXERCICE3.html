@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercice 3 - Tri de nombres</title>
+</head>
+<body>
+    <h3>Trier un tableau</h3>
+    <p>Tableau initial : <span id="TAB1"></span></p>
+    <button onclick="afficherTri()">Trier le tableau</button>
+    <p>Résultat : <span id="TAB2"></span></p>
+
+    <script>
+        function trier(liste) {
+            return liste.sort(function(a, b) { return a - b });
+        }
+
+        var mesNombres = [34, 7, 23, 32, 5, 62];
+        document.getElementById("TAB1").innerHTML = mesNombres.join(", ");
+
+        function afficherTri() {
+            var resultat = trier(mesNombres);
+            document.getElementById("TAB2").innerHTML = resultat.join(", ");
+        }
+    </script>
+</body>
+</html>

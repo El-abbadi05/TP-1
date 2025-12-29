@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercice 1 - QCM JavaScript</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background-color: #f0f0f0; }
+        .question { background: white; padding: 15px; margin-bottom: 10px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        h3 { color: #333; }
+        .buttons { margin-top: 20px; }
+        button { padding: 10px 15px; cursor: pointer; background-color: #007bff; color: white; border: none; border-radius: 4px; margin-right: 10px; }
+        button:hover { background-color: #0056b3; }
+        button.reset { background-color: #dc3545; }
+        button.reset:hover { background-color: #a71d2a; }
+    </style>
+</head>
+<body>
+
+    <h1>QCM de Culture Générale</h1>
+    
+    <form name="quizForm">
+        
+        <div class="question">
+            <h3>1. Quelle est la capitale spirituelle du Maroc ? </h3>
+            <input type="radio" name="q1" value="Casablanca"> Casablanca<br>
+            <input type="radio" name="q1" value="fes"> fes<br> 
+            <input type="radio" name="q1" value="Marrakech"> Marrakech<br>
+        </div>
+
+        <div class="question">
+            <h3>2. qulle equipe gagne champions league europe en 2018 </h3>
+            <input type="radio" name="q2" value="real madrid"> real madrid<br>
+            <input type="radio" name="q2" value="barcelone"> barcelone<br> 
+            <input type="radio" name="q2" value="liverpool"> liverpool<br>
+        </div>
+
+        <div class="question">
+            <h3>3. Quels sont des langages Web ? </h3>
+            <input type="checkbox" name="q3_1"> HTML<br> 
+            <input type="checkbox" name="q3_2"> Python<br>
+            <input type="checkbox" name="q3_3"> JavaScript<br> 
+        </div>
+
+        <div class="question">
+            <h3>4. la finale du coupe du monde u 20 etait entre :</h3>
+            <input type="checkbox" name="q4_1"> maroc<br> 
+            <input type="checkbox" name="q4_2"> bresil<br>
+            <input type="checkbox" name="q4_3"> argentine<br> 
+        </div>
+
+        <div class="question">
+            <h3>5. Quelles couleurs sont dans le drapeau marocain ? </h3>
+            <input type="checkbox" name="q5_1"> Rouge<br> 
+            <input type="checkbox" name="q5_2"> Bleu<br>
+            <input type="checkbox" name="q5_3"> Vert<br> 
+        </div>
+
+        <div class="buttons">
+            <button type="button" class="reset" onclick="initialiser()">Initialiser</button>
+            
+            <button type="button" onclick="afficherCorrection()">Voir le Corrigé</button>
+            
+            <button type="button" onclick="afficherResultat()">Mon Résultat</button>
+        </div>
+
+    </form>
+
+    <script>
+        function initialiser() {
+            document.quizForm.reset();
+        }
+        function afficherCorrection() {
+            var win = window.open("", "Corrigé", "width=600,height=600,scrollbars=yes");
+
+            var contenu = "<html><head><title>Corrigé du QCM</title></head><body>";
+            contenu += "<h2>Corrigé Complet</h2>";
+            contenu += "<p>Les bonnes réponses sont en <b style='color:green; text-decoration:underline'>Vert et Souligné</b>.</p>";
+
+            contenu += "<h3>1. Capitale spirituelle du Maroc ?</h3>";
+            contenu += "Casablanca<br>";
+            contenu += "<span style='color:green; text-decoration:underline'>fes</span><br>";
+            contenu += "Marrakech<br>";
+
+            contenu += "<h3>2.l equipe gagne champions league europe en 2018</h3>";
+            contenu += "<span style='color:green; text-decoration:underline'>real madrid</span><br>";
+            contenu += "barcelone<br>";
+            contenu += "liverpool<br>";
+
+            contenu += "<h3>3. Langages Web ?</h3>";
+            contenu += "<span style='color:green; text-decoration:underline'>HTML</span><br>";
+            contenu += "Python<br>";
+            contenu += "<span style='color:green; text-decoration:underline'>JavaScript</span><br>";
+
+            contenu += "<h3>4. la finale du coupe du monde u 20 etait entre :</h3>";
+            contenu += "<span style='color:green; text-decoration:underline'>maroc</span><br>";
+            contenu += "bresil<br>";
+            contenu += "<span style='color:green; text-decoration:underline'>argentine</span><br>";
+
+            contenu += "<h3>5. Couleurs drapeau ?</h3>";
+            contenu += "<span style='color:green; text-decoration:underline'>Rouge</span><br>";
+            contenu += "Bleu<br>";
+            contenu += "<span style='color:green; text-decoration:underline'>Vert</span><br>";
+
+            contenu += "<br><button onclick='window.close()'>Fermer</button>";
+            contenu += "</body></html>";
+
+            win.document.write(contenu);
+            win.document.close();
+        }
+
+        function afficherResultat() {
+            var f = document.quizForm;
+            var score = 0;
+            var resultatHTML = "<h2>Vos Résultats</h2><ul>";
+
+            var q1_correct = false;
+           
+            var q1_inputs = f.q1; 
+            if (q1_inputs[1].checked) q1_correct = true; 
+
+            resultatHTML += "<li>Question 1 : " + (q1_correct ? "<b>Correcte</b>" : "Incorrecte") + "</li>";
+
+            var q2_correct = false;
+            if (f.q2[0].checked) q2_correct = true; 
+
+            resultatHTML += "<li>Question 2 : " + (q2_correct ? "<b>Correcte</b>" : "Incorrecte") + "</li>";
+
+            var q3_correct = false;
+            if (f.q3_1.checked && !f.q3_2.checked && f.q3_3.checked) q3_correct = true;
+
+            resultatHTML += "<li>Question 3 : " + (q3_correct ? "<b>Correcte</b>" : "Incorrecte") + "</li>";
+
+            var q4_correct = false;
+            if (f.q4_1.checked && !f.q4_2.checked && f.q4_3.checked) q4_correct = true;
+
+            resultatHTML += "<li>Question 4 : " + (q4_correct ? "<b>Correcte</b>" : "Incorrecte") + "</li>";
+
+            var q5_correct = false;
+            if (f.q5_1.checked && !f.q5_2.checked && f.q5_3.checked) q5_correct = true;
+
+            resultatHTML += "<li>Question 5 : " + (q5_correct ? "<b>Correcte</b>" : "Incorrecte") + "</li>";
+
+            resultatHTML += "</ul>";
+
+            var winRes = window.open("", "Resultat", "width=400,height=400");
+            winRes.document.write("<html><body>" + resultatHTML + "<br><button onclick='window.close()'>Fermer</button></body></html>");
+            winRes.document.close();
+        }
+    </script>
+
+</body>
+</html>

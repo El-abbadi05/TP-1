@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercice 4 - Calcul Temps</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .input-group { margin-bottom: 10px; }
+        input { width: 50px; text-align: center; }
+        .result { font-weight: bold; color: green; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <h2>Somme de trois mesures de temps</h2>
+
+    <div class="input-group">
+        Temps 1 : 
+        <input type="number" id="h1" placeholder="H"> h
+        <input type="number" id="m1" placeholder="M"> m
+        <input type="number" id="s1" placeholder="S"> s
+    </div>
+
+    <div class="input-group">
+        Temps 2 : 
+        <input type="number" id="h2" placeholder="H"> h
+        <input type="number" id="m2" placeholder="M"> m
+        <input type="number" id="s2" placeholder="S"> s
+    </div>
+
+    <div class="input-group">
+        Temps 3 : 
+        <input type="number" id="h3" placeholder="H"> h
+        <input type="number" id="m3" placeholder="M"> m
+        <input type="number" id="s3" placeholder="S"> s
+    </div>
+
+    <button onclick="calculerTemps()">Somme</button>
+    <button onclick="location.reload()">Effacer</button>
+
+    <div class="result" id="resultat"></div>
+
+    <script>
+        function calculerTemps() {
+            var h1 = parseInt(document.getElementById('h1').value) || 0;
+            var m1 = parseInt(document.getElementById('m1').value) || 0;
+            var s1 = parseInt(document.getElementById('s1').value) || 0;
+
+            var h2 = parseInt(document.getElementById('h2').value) || 0;
+            var m2 = parseInt(document.getElementById('m2').value) || 0;
+            var s2 = parseInt(document.getElementById('s2').value) || 0;
+
+            var h3 = parseInt(document.getElementById('h3').value) || 0;
+            var m3 = parseInt(document.getElementById('m3').value) || 0;
+            var s3 = parseInt(document.getElementById('s3').value) || 0;
+
+            var totalSec1 = (h1 * 3600) + (m1 * 60) + s1;
+            var totalSec2 = (h2 * 3600) + (m2 * 60) + s2;
+            var totalSec3 = (h3 * 3600) + (m3 * 60) + s3;
+
+            var grandTotalSec = totalSec1 + totalSec2 + totalSec3;
+
+            var jours = Math.floor(grandTotalSec / 86400);
+            var reste = grandTotalSec % 86400; 
+
+            var heures = Math.floor(reste / 3600);
+            reste = reste % 3600; 
+            var minutes = Math.floor(reste / 60);
+            var secondes = reste % 60; 
+            document.getElementById('resultat').innerHTML = 
+                "Total : " + jours + " Jour(s) " + heures + " Heure(s) " + minutes + " Minute(s) " + secondes + " Seconde(s)";
+        }
+    </script>
+
+</body>
+</html>
